@@ -1,0 +1,13 @@
+C:\Users\...\codigo> python cliente_q3.py localhost
+
+Tentativa 1: print(conn.get_question)
+  -> AttributeError: 'Connection' object has no attribute 'get_question'
+
+Tentativa 2: print(conn.root.get_question)
+  -> <bound method MyServiceCorrigido.exposed_get_question of <__main__.MyServiceCorrigido object at 0x000001401E9B0850>>
+
+Tentativa 3: print(conn.root.exposed_get_question)
+  -> <bound method MyServiceCorrigido.exposed_get_question of <__main__.MyServiceCorrigido object at 0x000001401E9B0850>>
+
+Tentativa 4: print(conn.root.exposed_get_question())
+  -> Qual e a cor do cavalo branco de Napoleao?

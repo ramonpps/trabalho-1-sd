@@ -1,0 +1,4 @@
+C:\Users\...\codigo> python cliente_q1_q2.py localhost
+<__main__.MyService object at 0x000001BBA501A530>
+42
+43

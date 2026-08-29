@@ -1,0 +1,203 @@
+
+======================================================================
+BATERIA: cenario = localhost | n = 100 | 10 execucoes
+======================================================================
+
+Criando um vetor com 100 posicoes...
+Conectando ao servidor em localhost...
+Conexao bem-sucedida.
+
+--- Execucao 1 de 10 (n = 100) ---
+Soma retornada: 4950
+Tempo no CLIENTE : 0.020163 s
+Tempo no SERVIDOR: 0.019019 s
+
+--- Execucao 2 de 10 (n = 100) ---
+Soma retornada: 4950
+Tempo no CLIENTE : 0.016156 s
+Tempo no SERVIDOR: 0.016156 s
+
+--- Execucao 3 de 10 (n = 100) ---
+Soma retornada: 4950
+Tempo no CLIENTE : 0.033165 s
+Tempo no SERVIDOR: 0.032170 s
+
+--- Execucao 4 de 10 (n = 100) ---
+Soma retornada: 4950
+Tempo no CLIENTE : 0.018750 s
+Tempo no SERVIDOR: 0.017246 s
+
+--- Execucao 5 de 10 (n = 100) ---
+Soma retornada: 4950
+Tempo no CLIENTE : 0.014003 s
+Tempo no SERVIDOR: 0.014003 s
+
+--- Execucao 6 de 10 (n = 100) ---
+Soma retornada: 4950
+Tempo no CLIENTE : 0.014079 s
+Tempo no SERVIDOR: 0.014079 s
+
+--- Execucao 7 de 10 (n = 100) ---
+Soma retornada: 4950
+Tempo no CLIENTE : 0.013769 s
+Tempo no SERVIDOR: 0.013769 s
+
+--- Execucao 8 de 10 (n = 100) ---
+Soma retornada: 4950
+Tempo no CLIENTE : 0.016970 s
+Tempo no SERVIDOR: 0.016970 s
+
+--- Execucao 9 de 10 (n = 100) ---
+Soma retornada: 4950
+Tempo no CLIENTE : 0.014538 s
+Tempo no SERVIDOR: 0.014538 s
+
+--- Execucao 10 de 10 (n = 100) ---
+Soma retornada: 4950
+Tempo no CLIENTE : 0.015060 s
+Tempo no SERVIDOR: 0.015060 s
+
+Estatisticas informadas pelo servidor: 10 chamadas, media 0.017301 s
+
+Conexao com o servidor foi fechada.
+
+--- Resultados para n = 100 (10 execucoes) ---
+Tempo medio no CLIENTE : 0.017665 s  (desvio padrao: 0.005854 s)
+Tempo medio no SERVIDOR: 0.017301 s  (desvio padrao: 0.005496 s)
+Resultados gravados em C:\Users\ramon\sd\trabalho 1\codigo\..\resultados\resultados_localhost.csv
+
+======================================================================
+BATERIA: cenario = localhost | n = 1000 | 10 execucoes
+======================================================================
+
+Criando um vetor com 1000 posicoes...
+Conectando ao servidor em localhost...
+Conexao bem-sucedida.
+
+--- Execucao 1 de 10 (n = 1000) ---
+Soma retornada: 499500
+Tempo no CLIENTE : 0.150093 s
+Tempo no SERVIDOR: 0.150093 s
+
+--- Execucao 2 de 10 (n = 1000) ---
+Soma retornada: 499500
+Tempo no CLIENTE : 0.151681 s
+Tempo no SERVIDOR: 0.151681 s
+
+--- Execucao 3 de 10 (n = 1000) ---
+Soma retornada: 499500
+Tempo no CLIENTE : 0.146301 s
+Tempo no SERVIDOR: 0.145785 s
+
+--- Execucao 4 de 10 (n = 1000) ---
+Soma retornada: 499500
+Tempo no CLIENTE : 0.136032 s
+Tempo no SERVIDOR: 0.136032 s
+
+--- Execucao 5 de 10 (n = 1000) ---
+Soma retornada: 499500
+Tempo no CLIENTE : 0.152656 s
+Tempo no SERVIDOR: 0.151657 s
+
+--- Execucao 6 de 10 (n = 1000) ---
+Soma retornada: 499500
+Tempo no CLIENTE : 0.146224 s
+Tempo no SERVIDOR: 0.146224 s
+
+--- Execucao 7 de 10 (n = 1000) ---
+Soma retornada: 499500
+Tempo no CLIENTE : 0.152522 s
+Tempo no SERVIDOR: 0.152522 s
+
+--- Execucao 8 de 10 (n = 1000) ---
+Soma retornada: 499500
+Tempo no CLIENTE : 0.146100 s
+Tempo no SERVIDOR: 0.145100 s
+
+--- Execucao 9 de 10 (n = 1000) ---
+Soma retornada: 499500
+Tempo no CLIENTE : 0.157563 s
+Tempo no SERVIDOR: 0.156564 s
+
+--- Execucao 10 de 10 (n = 1000) ---
+Soma retornada: 499500
+Tempo no CLIENTE : 0.146558 s
+Tempo no SERVIDOR: 0.146558 s
+
+Estatisticas informadas pelo servidor: 10 chamadas, media 0.148222 s
+
+Conexao com o servidor foi fechada.
+
+--- Resultados para n = 1000 (10 execucoes) ---
+Tempo medio no CLIENTE : 0.148573 s  (desvio padrao: 0.005804 s)
+Tempo medio no SERVIDOR: 0.148222 s  (desvio padrao: 0.005641 s)
+Resultados gravados em C:\Users\ramon\sd\trabalho 1\codigo\..\resultados\resultados_localhost.csv
+
+======================================================================
+BATERIA: cenario = localhost | n = 10000 | 10 execucoes
+======================================================================
+
+Criando um vetor com 10000 posicoes...
+Conectando ao servidor em localhost...
+Conexao bem-sucedida.
+
+--- Execucao 1 de 10 (n = 10000) ---
+Soma retornada: 49995000
+Tempo no CLIENTE : 1.413522 s
+Tempo no SERVIDOR: 1.413522 s
+
+--- Execucao 2 de 10 (n = 10000) ---
+Soma retornada: 49995000
+Tempo no CLIENTE : 1.405831 s
+Tempo no SERVIDOR: 1.405354 s
+
+--- Execucao 3 de 10 (n = 10000) ---
+Soma retornada: 49995000
+Tempo no CLIENTE : 1.416653 s
+Tempo no SERVIDOR: 1.416653 s
+
+--- Execucao 4 de 10 (n = 10000) ---
+Soma retornada: 49995000
+Tempo no CLIENTE : 1.430205 s
+Tempo no SERVIDOR: 1.430205 s
+
+--- Execucao 5 de 10 (n = 10000) ---
+Soma retornada: 49995000
+Tempo no CLIENTE : 1.436826 s
+Tempo no SERVIDOR: 1.436826 s
+
+--- Execucao 6 de 10 (n = 10000) ---
+Soma retornada: 49995000
+Tempo no CLIENTE : 1.434800 s
+Tempo no SERVIDOR: 1.434800 s
+
+--- Execucao 7 de 10 (n = 10000) ---
+Soma retornada: 49995000
+Tempo no CLIENTE : 1.422411 s
+Tempo no SERVIDOR: 1.422411 s
+
+--- Execucao 8 de 10 (n = 10000) ---
+Soma retornada: 49995000
+Tempo no CLIENTE : 1.447690 s
+Tempo no SERVIDOR: 1.446690 s
+
+--- Execucao 9 de 10 (n = 10000) ---
+Soma retornada: 49995000
+Tempo no CLIENTE : 1.476804 s
+Tempo no SERVIDOR: 1.476804 s
+
+--- Execucao 10 de 10 (n = 10000) ---
+Soma retornada: 49995000
+Tempo no CLIENTE : 1.461068 s
+Tempo no SERVIDOR: 1.461068 s
+
+Estatisticas informadas pelo servidor: 10 chamadas, media 1.434433 s
+
+Conexao com o servidor foi fechada.
+
+--- Resultados para n = 10000 (10 execucoes) ---
+Tempo medio no CLIENTE : 1.434581 s  (desvio padrao: 0.022161 s)
+Tempo medio no SERVIDOR: 1.434433 s  (desvio padrao: 0.022167 s)
+Resultados gravados em C:\Users\ramon\sd\trabalho 1\codigo\..\resultados\resultados_localhost.csv
+
+Bateria completa. Resultados em C:\Users\ramon\sd\trabalho 1\resultados\resultados_localhost.csv

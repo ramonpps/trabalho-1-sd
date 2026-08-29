@@ -1,0 +1,6 @@
+>>> import rpyc
+>>> conn = rpyc.connect("localhost", 18861)
+>>> print(conn.root)
+<__main__.MyService object at 0x000001BCA4CE98A0>
+>>> print(type(conn.root))
+<netref class 'rpyc.core.netref.__main__.MyService'>

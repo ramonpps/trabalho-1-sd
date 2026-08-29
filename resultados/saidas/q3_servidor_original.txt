@@ -1,0 +1,13 @@
+C:\Users\...\codigo> python cliente_q3.py localhost
+
+Tentativa 1: print(conn.get_question)
+  -> AttributeError: 'Connection' object has no attribute 'get_question'
+
+Tentativa 2: print(conn.root.get_question)
+  -> AttributeError: cannot access 'get_question'
+
+Tentativa 3: print(conn.root.exposed_get_question)
+  -> AttributeError: 'MyService' object has no attribute 'exposed_get_question'
+
+Tentativa 4: print(conn.root.exposed_get_question())
+  -> AttributeError: 'MyService' object has no attribute 'exposed_get_question'
