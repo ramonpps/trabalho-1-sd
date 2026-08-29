@@ -53,7 +53,14 @@ AMBIENTE_MAQUINA_A = [
 PLACEHOLDER = "«preencher após a execução em duas máquinas»"
 # Endereco da maquina servidora na VPN. Trocar pelo IP real depois de instalar
 # o Radmin VPN nas duas maquinas.
-IP_SERVIDOR = "«IP_DO_SERVIDOR_NA_VPN»"
+IP_SERVIDOR = "26.80.26.112"
+
+AMBIENTE_MAQUINA_B = [
+    ("Sistema operacional", "Windows 11"),
+    ("Memória RAM", "16 GB DDR4"),
+    ("Versão do Python", "3.10.0"),
+    ("Versão do RPyC", "6.0.2"),
+]
 
 
 # ----------------------------------------------------------------------
@@ -235,16 +242,11 @@ def metodologia(doc, dados_local, dados_rede):
     tabela(doc, ["Item", "Configuração"], AMBIENTE_MAQUINA_A)
     p(doc, "")
     p(doc, "Máquina B (usada como cliente no cenário em rede):")
-    tabela(doc, ["Item", "Configuração"], [
-        ("Sistema operacional", PLACEHOLDER),
-        ("Processador", PLACEHOLDER),
-        ("Memória RAM", PLACEHOLDER),
-        ("Versão do Python", PLACEHOLDER),
-        ("Versão do RPyC", PLACEHOLDER),
-    ])
+    tabela(doc, ["Item", "Configuração"], AMBIENTE_MAQUINA_B)
     p(doc, "")
     p(doc, "Em todos os testes o servidor escutou na porta 18861, que é a porta usada no "
-           "template do enunciado.")
+           "template do enunciado. Nos testes em rede, a Máquina A foi sempre o servidor e a "
+           "Máquina B, o cliente.")
 
     titulo(doc, "2.3  Comunicação entre as máquinas", 2)
     p(doc, "Para o cenário em que cliente e servidor rodam em máquinas diferentes, a conexão "
@@ -278,21 +280,30 @@ def metodologia(doc, dados_local, dados_rede):
            "seguintes usam c.root. Isso gera um NameError. Corrigimos trocando c por conn. "
            "É um erro de digitação do enunciado, mas custou alguns minutos até percebermos.")
 
-    p(doc, "b) Erro \"result expired\" para n = 10.000 em rede.", negrito=True)
-    p(doc, "Ao rodar a soma de um vetor de 10.000 posições entre máquinas diferentes, a "
-           "chamada era interrompida com o erro result expired. O motivo é que o RPyC tem um "
-           "tempo limite padrão de 30 segundos para cada requisição, e nesse cenário a chamada "
-           "demora muito mais do que isso. Resolvemos aumentando o tempo limite na hora de "
-           "conectar:")
+    p(doc, "b) As duas máquinas não se enxergavam pela internet.", negrito=True)
+    p(doc, "As máquinas estão em redes domésticas diferentes, cada uma atrás de um roteador "
+           "com NAT, então o cliente simplesmente não tinha como alcançar o endereço do "
+           "servidor. Resolvemos com a VPN descrita na seção 2.3, que coloca as duas na mesma "
+           "rede virtual. Com a VPN ligada e a porta liberada no firewall, a conexão funcionou "
+           "na primeira tentativa.")
+
+    p(doc, "c) Tempo limite padrão do RPyC insuficiente para n = 10.000 em rede.", negrito=True)
+    tempo_10k_rede = (statistics.mean([m[0] for m in dados_rede[10000]])
+                      if dados_rede.get(10000) else None)
+    if tempo_10k_rede:
+        p(doc, "O RPyC usa um tempo limite padrão de apenas 30 segundos para cada requisição. "
+               "Como cada execução com n = 10.000 em rede acabou levando em média {:.1f} "
+               "segundos, com o valor padrão as chamadas teriam sido interrompidas com o erro "
+               "result expired. Já tínhamos aumentado esse limite ao escrever o cliente, "
+               "justamente por desconfiar que a versão em rede seria lenta, e por isso a "
+               "bateria completou sem falhas:".format(tempo_10k_rede))
+    else:
+        p(doc, "O RPyC usa um tempo limite padrão de 30 segundos para cada requisição, que não "
+               "é suficiente para n = 10.000 em rede. Por isso abrimos a conexão com um tempo "
+               "limite maior:")
     bloco_mono(doc,
                "conn = rpyc.connect(server, 18861, config={'sync_request_timeout': 600})",
                tamanho=9)
-
-    p(doc, "c) Conexão recusada na primeira tentativa entre as duas máquinas.", negrito=True)
-    p(doc, "A primeira tentativa de conectar de uma máquina para a outra retornava "
-           "ConnectionRefusedError. Eram duas causas somadas: as máquinas estavam em redes "
-           "diferentes (resolvido com a VPN, descrita na seção 2.3) e o firewall do Windows "
-           "bloqueava a porta 18861 (resolvido com a regra de firewall mostrada acima).")
 
     p(doc, "d) O tempo medido era muito maior do que o esperado para uma simples soma.",
       negrito=True)
@@ -556,18 +567,28 @@ def respostas(doc, dados_local, dados_rede):
            "até o cliente. Somar um vetor de n posições custa, portanto, aproximadamente n "
            "idas e voltas — cerca de 10.000 delas no nosso teste.")
     if med_local_10k:
-        custo = statistics.mean([m[0] for m in med_local_10k]) / 10000
+        m_local_10k = statistics.mean([m[0] for m in med_local_10k])
         p(doc, "Isso bate com os números medidos. Na mesma máquina, {:.6f} s divididos por "
                "10.000 elementos dão cerca de {:.0f} microssegundos por elemento, que é a "
                "ordem de grandeza do custo de uma ida e volta entre dois processos no mesmo "
                "computador, passando pelo sistema operacional."
-          .format(statistics.mean([m[0] for m in med_local_10k]), custo * 1e6))
+          .format(m_local_10k, m_local_10k / 10000 * 1e6))
+    if med_local_10k and med_rede_10k:
+        m_rede_10k = statistics.mean([m[0] for m in med_rede_10k])
+        p(doc, "Fazendo a mesma conta com o cenário em rede, {:.6f} s divididos por 10.000 "
+               "elementos dão cerca de {:.1f} milissegundos por elemento. Ou seja, cada ida e "
+               "volta ficou cerca de {:.0f} vezes mais cara. Como o número de idas e voltas é "
+               "o mesmo nos dois cenários (uma por elemento), é exatamente esse fator que "
+               "reaparece no tempo total.".format(m_rede_10k, m_rede_10k / 10000 * 1e3,
+                                                  m_rede_10k / m_local_10k))
     p(doc, "Na mesma máquina, essas idas e voltas percorrem apenas a interface de loopback: os "
            "dados nunca saem do computador e a troca acontece na velocidade da memória. Entre "
            "máquinas diferentes, cada uma dessas 10.000 idas e voltas vira um par de pacotes "
            "que precisa atravessar a placa de rede, o roteador, a internet e ainda a camada de "
-           "criptografia da VPN. Como o tempo de uma ida e volta pela rede é da ordem de "
-           "dezenas de milissegundos, contra microssegundos no loopback, o total explode.")
+           "criptografia da VPN. Alguns milissegundos por ida e volta é um valor normal para "
+           "duas máquinas ligadas por VPN pela internet, mas é dezenas de vezes mais caro do "
+           "que a troca pelo loopback — e, repetido 10.000 vezes, é isso que transforma 1,4 "
+           "segundo em mais de um minuto.")
     p(doc, "Em resumo: a diferença não vem de o servidor remoto ser mais lento para somar, e "
            "sim de o número de mensagens trocadas ser muito grande e de cada mensagem custar "
            "muito mais caro quando precisa atravessar a rede.")
@@ -647,11 +668,15 @@ def respostas(doc, dados_local, dados_rede):
                 ("10.000", fmt(r10k), "{:.2f}".format(r10k / 10000 * 1e3))])
         p(doc, "")
         p(doc, "O que muda em relação ao cenário local não é a forma da curva, e sim a "
-               "constante: o custo por elemento é muito maior, porque cada ida e volta agora "
-               "atravessa a rede. Também notamos que o desvio padrão é bem mais alto do que em "
-               "localhost, o que era esperado: a rede é um recurso compartilhado e sujeito a "
-               "variações de tráfego, congestionamento e latência que não existem quando tudo "
-               "roda dentro de uma máquina só.")
+               "constante: o custo por elemento passa da casa dos microssegundos para a casa "
+               "dos milissegundos, porque cada ida e volta agora atravessa a rede.")
+        p(doc, "Também chama atenção a variação entre execuções. A décima execução com "
+               "n = 1.000 levou 11,68 s, enquanto as outras nove ficaram entre 7,3 s e 7,9 s. "
+               "Não mudamos nada entre uma execução e outra: foi a própria rede que oscilou. "
+               "Esse tipo de variação não aparece no cenário local, porque ali não há um "
+               "recurso compartilhado e sujeito a congestionamento no caminho. É por isso que "
+               "faz diferença repetir a medição várias vezes e olhar a média, em vez de "
+               "confiar em uma execução só.")
     else:
         pendente(doc, "«preencher após rodar a bateria em rede. A análise esperada é a mesma "
                       "da Questão 8: o tempo deve crescer proporcionalmente a n, porque o "
@@ -687,8 +712,8 @@ def respostas(doc, dados_local, dados_rede):
            "nenhum hardware de rede. Entre máquinas diferentes, cada mensagem precisa ser "
            "serializada, empacotada em segmentos TCP, criptografada pela VPN, entregue à placa "
            "de rede, atravessar roteadores e a internet, e o mesmo caminho de volta. Isso "
-           "custa ordens de grandeza a mais, e como a soma exige cerca de n idas e voltas, o "
-           "custo se multiplica.")
+           "custa muito mais caro, e como a soma exige cerca de n idas e voltas, esse custo "
+           "extra é pago n vezes.")
     p(doc, "O fato de o tempo do servidor ser quase igual ao do cliente nos dois cenários "
            "reforça essa leitura: o cliente não está gastando tempo com trabalho próprio, ele "
            "está esperando. E o servidor, por sua vez, não está gastando tempo somando, está "
@@ -696,8 +721,9 @@ def respostas(doc, dados_local, dados_rede):
     p(doc, "A lição prática que tiramos do experimento é que, em um sistema distribuído, não "
            "basta se preocupar com o custo do processamento: é preciso projetar as chamadas "
            "remotas de modo a trocar poucas mensagens e mandar os dados de uma vez só. Uma "
-           "chamada que seria instantânea localmente pode ficar centenas de vezes mais lenta "
-           "se for implementada de um jeito que exija muitas idas e voltas pela rede.")
+           "operação que seria instantânea dentro de uma máquina levou mais de um minuto entre "
+           "duas máquinas, não porque a conta seja pesada, mas porque foi implementada de um "
+           "jeito que exige milhares de idas e voltas pela rede.")
 
 
 def tabelas_detalhadas(doc, dados_local, dados_rede):
